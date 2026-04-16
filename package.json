@@ -1,0 +1,37 @@
+{
+  "name": "deadcode",
+  "version": "1.0.0",
+  "description": "Find dead exports in TypeScript/JavaScript projects — unused functions, types, and constants you can safely delete",
+  "type": "module",
+  "bin": {
+    "deadcode": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "dead-code",
+    "typescript",
+    "javascript",
+    "static-analysis",
+    "unused-exports",
+    "refactoring",
+    "cli"
+  ],
+  "author": "mariotavarez",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^20.0.0"
+  }
+}

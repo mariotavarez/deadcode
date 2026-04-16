@@ -1,0 +1,7 @@
+{
+  "src": "src",
+  "extensions": [".ts", ".tsx", ".js", ".jsx"],
+  "ignorePatterns": [],
+  "ignoreFiles": [],
+  "includeTests": false
+}

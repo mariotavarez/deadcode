@@ -1,0 +1,111 @@
+<svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="deadcode demo">
+  <title>deadcode demo</title>
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .chrome { fill: #161b22; }
+      .dot-r { fill: #ff5f57; }
+      .dot-y { fill: #febc2e; }
+      .dot-g { fill: #28c840; }
+      .term { font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', Consolas, monospace; font-size: 13px; }
+      .prompt { fill: #3fb950; }
+      .cmd { fill: #e6edf3; }
+      .dim { fill: #8b949e; }
+      .filename { fill: #58a6ff; font-weight: bold; }
+      .symbol { fill: #e6edf3; font-weight: bold; }
+      .lineno { fill: #8b949e; }
+      .never { fill: #f85149; }
+      .summary { fill: #d29922; font-weight: bold; }
+      .cursor { fill: #e6edf3; }
+    </style>
+    <!-- fade in animation -->
+    <animate id="loop" dur="11s" repeatCount="indefinite"/>
+  </defs>
+
+  <!-- Terminal window background -->
+  <rect class="bg" width="800" height="460" rx="10"/>
+  <!-- Title bar -->
+  <rect class="chrome" width="800" height="38" rx="10"/>
+  <rect class="chrome" y="28" width="800" height="10"/>
+  <!-- Traffic lights -->
+  <circle class="dot-r" cx="20" cy="19" r="6"/>
+  <circle class="dot-y" cx="40" cy="19" r="6"/>
+  <circle class="dot-g" cx="60" cy="19" r="6"/>
+  <!-- Title -->
+  <text x="400" y="24" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#8b949e">deadcode — bash</text>
+
+  <!-- === FRAME 1: prompt + command === -->
+  <!-- Prompt -->
+  <text class="term prompt" x="24" y="72" opacity="0">
+    $
+    <animate attributeName="opacity" values="0;1;1;1;1;1;1;1;1;0" keyTimes="0;0.02;0.3;0.55;0.72;0.82;0.9;0.96;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+  <!-- Command text -->
+  <text class="term cmd" x="38" y="72" opacity="0">
+    npx deadcode --src=src
+    <animate attributeName="opacity" values="0;1;1;1;1;1;1;1;1;0" keyTimes="0;0.04;0.3;0.55;0.72;0.82;0.9;0.96;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- === FRAME 2: Analyzing === -->
+  <text class="term dim" x="24" y="98" opacity="0">
+    Analyzing 34 files...
+    <animate attributeName="opacity" values="0;0;1;1;1;1;1;1;1;0" keyTimes="0;0.08;0.14;0.3;0.55;0.72;0.82;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- === FRAME 3: File 1 === -->
+  <!-- filename -->
+  <text class="term filename" x="24" y="130" opacity="0">
+    src/utils/formatters.ts
+    <animate attributeName="opacity" values="0;0;0;1;1;1;1;1;1;0" keyTimes="0;0.14;0.22;0.28;0.55;0.72;0.82;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+  <!-- export 1 -->
+  <text class="term" x="44" y="152" opacity="0">
+    <tspan class="dim">export function </tspan><tspan class="symbol">formatBytes</tspan><tspan class="dim">       </tspan><tspan class="lineno">(line 12)</tspan><tspan class="never">  — never imported</tspan>
+    <animate attributeName="opacity" values="0;0;0;1;1;1;1;1;1;0" keyTimes="0;0.14;0.26;0.32;0.55;0.72;0.82;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+  <!-- export 2 -->
+  <text class="term" x="44" y="172" opacity="0">
+    <tspan class="dim">export function </tspan><tspan class="symbol">formatRelativeTime</tspan><tspan class="dim"> </tspan><tspan class="lineno">(line 28)</tspan><tspan class="never">  — never imported</tspan>
+    <animate attributeName="opacity" values="0;0;0;1;1;1;1;1;1;0" keyTimes="0;0.14;0.28;0.36;0.55;0.72;0.82;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- === FRAME 4: File 2 === -->
+  <text class="term filename" x="24" y="208" opacity="0">
+    src/hooks/useDebounce.ts
+    <animate attributeName="opacity" values="0;0;0;0;1;1;1;1;1;0" keyTimes="0;0.14;0.36;0.42;0.48;0.72;0.82;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+  <text class="term" x="44" y="228" opacity="0">
+    <tspan class="dim">export function </tspan><tspan class="symbol">useDebounce</tspan><tspan class="dim">       </tspan><tspan class="lineno">(line 5)</tspan><tspan class="never">   — never imported</tspan>
+    <animate attributeName="opacity" values="0;0;0;0;1;1;1;1;1;0" keyTimes="0;0.14;0.36;0.44;0.5;0.72;0.82;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- === FRAME 5: File 3 === -->
+  <text class="term filename" x="24" y="264" opacity="0">
+    src/types/legacy.ts
+    <animate attributeName="opacity" values="0;0;0;0;0;1;1;1;1;0" keyTimes="0;0.14;0.5;0.55;0.6;0.64;0.82;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+  <text class="term" x="44" y="284" opacity="0">
+    <tspan class="dim">export type </tspan><tspan class="symbol">LegacyUser</tspan><tspan class="dim">            </tspan><tspan class="lineno">(line 3)</tspan><tspan class="never">   — never imported</tspan>
+    <animate attributeName="opacity" values="0;0;0;0;0;1;1;1;1;0" keyTimes="0;0.14;0.5;0.55;0.62;0.66;0.82;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+  <text class="term" x="44" y="304" opacity="0">
+    <tspan class="dim">export interface </tspan><tspan class="symbol">OldApiResponse</tspan><tspan class="dim">     </tspan><tspan class="lineno">(line 11)</tspan><tspan class="never">  — never imported</tspan>
+    <animate attributeName="opacity" values="0;0;0;0;0;1;1;1;1;0" keyTimes="0;0.14;0.5;0.55;0.64;0.68;0.82;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- === FRAME 6: Summary === -->
+  <text class="term summary" x="24" y="344" opacity="0">
+    5 dead exports in 3 files. Safe to remove.
+    <animate attributeName="opacity" values="0;0;0;0;0;0;1;1;1;0" keyTimes="0;0.14;0.5;0.64;0.68;0.72;0.76;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+  <text class="term dim" x="24" y="364" opacity="0">
+    Note: Dynamic imports and string-based access not detected.
+    <animate attributeName="opacity" values="0;0;0;0;0;0;1;1;1;0" keyTimes="0;0.14;0.5;0.64;0.68;0.72;0.78;0.9;0.99;1" dur="11s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- === Blinking cursor === -->
+  <rect class="cursor" x="24" y="388" width="8" height="14" rx="1">
+    <animate attributeName="opacity" values="1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0" dur="1.2s" repeatCount="indefinite"/>
+    <animate attributeName="x" values="24;24;24;24;24;24;24;24;24;24;24;24;24" dur="11s" repeatCount="indefinite"/>
+  </rect>
+</svg>
